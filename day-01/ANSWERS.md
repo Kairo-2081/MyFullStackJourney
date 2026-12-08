@@ -1,6 +1,6 @@
 # Day 1 answers
 
-Try each question yourself before opening its answer.
+Answers to [QUESTIONS.md](QUESTIONS.md). Try each question yourself before opening its answer.
 
 ## random-pick.js
 

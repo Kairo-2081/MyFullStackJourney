@@ -18,21 +18,30 @@ CrickNiro holds the finished code. This repo holds everything that comes before 
 
 ## How to learn from this repo
 
-If you are starting out too, each file is a small lesson:
+If you are starting out too, each day folder is a small course:
 
-1. **Read the header.** It names the day and the one concept the file teaches.
+```
+day-03/
+  event-order.js      ← a lesson: one concept, runnable code
+  set-timeout.js
+  ...
+  QUESTIONS.md        ← questions on every lesson of the day
+  ANSWERS.md          ← answers, folded until you open them
+```
+
+1. **Read a lesson.** Its header names the concept it teaches.
 2. **Predict, then run.** Guess what the code prints, then run it and compare.
-3. **Answer the questions** at the bottom of the file. Most have a code snippet to try. Write your answer down before checking.
-4. **Check** in that day's `ANSWERS.md`. Each answer is folded, so you only see the one you open.
-5. **Read "Mistakes I made"** where a file has one. They are real bugs I wrote, and the most common ones for beginners.
+3. **Answer that lesson's questions** in the day's `QUESTIONS.md`. Most have a snippet to try. Write your answer down first.
+4. **Check** in the day's `ANSWERS.md`. Each answer is folded, so you only see the one you open.
+5. **Read "Mistakes I made"** in `QUESTIONS.md`. They are real bugs I wrote, and common ones for beginners.
 
 ## Lessons
 
-| Day | Topic | Files |
-| --- | --- | --- |
-| 1 | Random numbers, true/false functions | [`random-pick.js`](day-01/random-pick.js) · [answers](day-01/ANSWERS.md) |
-| 2 | Arrow functions, immutability and spread, ES modules | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) · [answers](day-02/ANSWERS.md) |
-| 3 | Event loop, setTimeout, promises and await, terminal input | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`ask-name.js`](day-03/ask-name.js) · [answers](day-03/ANSWERS.md) |
+| Day | Topic | Lessons | Practice |
+| --- | --- | --- | --- |
+| 1 | Random numbers, true/false functions | [`random-pick.js`](day-01/random-pick.js) | [questions](day-01/QUESTIONS.md) · [answers](day-01/ANSWERS.md) |
+| 2 | Arrow functions, immutability and spread, ES modules | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) | [questions](day-02/QUESTIONS.md) · [answers](day-02/ANSWERS.md) |
+| 3 | Event loop, setTimeout, promises and await, terminal input | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`ask-name.js`](day-03/ask-name.js) | [questions](day-03/QUESTIONS.md) · [answers](day-03/ANSWERS.md) |
 
 ## Running a lesson
 

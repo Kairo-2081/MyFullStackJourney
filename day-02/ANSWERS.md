@@ -1,6 +1,6 @@
 # Day 2 answers
 
-Try each question yourself before opening its answer.
+Answers to [QUESTIONS.md](QUESTIONS.md). Try each question yourself before opening its answer.
 
 ## arrow-functions.js
 
