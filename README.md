@@ -22,6 +22,8 @@ If you are starting out too, each day folder is a small course:
 
 ```
 day-03/
+  CONCEPTS.md         ← the theory for the day, start here
+  concepts.js         ← every concept as code that checks itself
   event-order.js      ← a lesson: one concept, runnable code
   set-timeout.js
   ...
@@ -29,19 +31,20 @@ day-03/
   ANSWERS.md          ← answers, folded until you open them
 ```
 
-1. **Read a lesson.** Its header names the concept it teaches.
-2. **Predict, then run.** Guess what the code prints, then run it and compare.
-3. **Answer that lesson's questions** in the day's `QUESTIONS.md`. Most have a snippet to try. Write your answer down first.
-4. **Check** in the day's `ANSWERS.md`. Each answer is folded, so you only see the one you open.
-5. **Read "Mistakes I made"** in `QUESTIONS.md`. They are real bugs I wrote, and common ones for beginners.
+1. **Read the day's `CONCEPTS.md`,** then run `concepts.js`: every ✓ is a statement from the theory proven true. Change a value and watch one turn into ✗.
+2. **Read a lesson.** Its header names the concept it teaches.
+3. **Predict, then run.** Guess what the code prints, then run it and compare.
+4. **Answer that lesson's questions** in the day's `QUESTIONS.md`. Most have a snippet to try. Write your answer down first.
+5. **Check** in the day's `ANSWERS.md`. Each answer is folded, so you only see the one you open.
+6. **Read "Mistakes I made"** in `QUESTIONS.md`. They are real bugs I wrote, and common ones for beginners.
 
 ## Lessons
 
-| Day | Topic | Lessons | Practice |
-| --- | --- | --- | --- |
-| 1 | Random numbers, true/false functions | [`random-pick.js`](day-01/random-pick.js) | [questions](day-01/QUESTIONS.md) · [answers](day-01/ANSWERS.md) |
-| 2 | Arrow functions, immutability and spread, ES modules | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) | [questions](day-02/QUESTIONS.md) · [answers](day-02/ANSWERS.md) |
-| 3 | Event loop, setTimeout, promises and await, terminal input | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`ask-name.js`](day-03/ask-name.js) | [questions](day-03/QUESTIONS.md) · [answers](day-03/ANSWERS.md) |
+| Day | Topic | Theory | Lessons | Practice |
+| --- | --- | --- | --- | --- |
+| 1 | JavaScript basics: variables, types, comparison, functions, random numbers | [concepts](day-01/CONCEPTS.md) · [run](day-01/concepts.js) | [`random-pick.js`](day-01/random-pick.js) | [questions](day-01/QUESTIONS.md) · [answers](day-01/ANSWERS.md) |
+| 2 | Arrow functions, immutability and spread, ES modules | [concepts](day-02/CONCEPTS.md) · [run](day-02/concepts.js) | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) | [questions](day-02/QUESTIONS.md) · [answers](day-02/ANSWERS.md) |
+| 3 | Event loop, setTimeout, promises and await, terminal input | [concepts](day-03/CONCEPTS.md) · [run](day-03/concepts.js) | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`ask-name.js`](day-03/ask-name.js) | [questions](day-03/QUESTIONS.md) · [answers](day-03/ANSWERS.md) |
 
 ## Running a lesson
 
