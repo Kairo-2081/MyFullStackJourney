@@ -1,0 +1,8 @@
+{
+  "name": "my-full-stack-journey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Exercises and notes from learning full-stack development by building CrickNiro",
+  "type": "module",
+  "author": "Kairo"
+}
