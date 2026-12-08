@@ -149,6 +149,47 @@ try {
 
 </details>
 
+## countdown.js
+
+<details><summary>Q1. Without await</summary>
+
+`5`, `Play!`, `4`, `3`, `2`, `1`. `countDown(5)` runs until its first `await`, printing `5`, then pauses and hands back a promise. Nobody waits for that promise, so the next line, `console.log("Play!")`, runs at once. `countDown` then resumes once a second.
+
+</details>
+
+<details><summary>Q2. Total time</summary>
+
+About **5 seconds**. The loop runs 5 times and sleeps 1 second **after** each number, including after `1`, so `Play!` comes a full second after `1`.
+
+</details>
+
+<details><summary>Q3. sleep before console.log</summary>
+
+Now each number appears **after** its one-second wait: `5` appears at 1 second instead of straight away, and `Play!` comes immediately after `1`. The total is still 5 seconds.
+
+</details>
+
+<details><summary>Q4. countDown(0)</summary>
+
+Nothing from the loop: `i = 0` already fails `i > 0`, so the body never runs and `sleep` is never called. It finishes instantly, and then `Play!` prints.
+
+</details>
+
+<details><summary>Q5. Two countdowns at once</summary>
+
+```
+3
+3
+2
+2
+1
+1
+```
+
+Both start straight away (each prints `3`, then pauses at its first `await`). From then on they take turns, one second apart. This is how one JavaScript program can do several things "at once" without threads: each task runs until it waits, and the event loop switches to whichever is ready.
+
+</details>
+
 ## ask-name.js
 
 <details><summary>Q1. Without rl.close()</summary>
@@ -201,5 +242,45 @@ The approach: a `while (true)` loop. Each pass, ask, convert with `Number(...)`,
 <details><summary>Q5. Why one rl</summary>
 
 Each `rl` takes over the keyboard. Creating several at once makes them compete for the same keystrokes, so typed answers can go to the wrong question or appear twice. Create one at the start, pass it to whatever needs it, and close it once at the end.
+
+</details>
+
+## name.js
+
+<details><summary>Q1. Typing abc</summary>
+
+`Hello <name>, your number doubled is NaN`. `Number("abc")` is `NaN`, and any arithmetic with `NaN` gives `NaN`. JavaScript doesn't throw an error for this, which is exactly why bad input must be checked: the program carries on with a useless value.
+
+</details>
+
+<details><summary>Q2. Without Number(...)</summary>
+
+`Hello <name>, your number doubled is 77`. Without converting, `favNum` is the string `"7"`, and `+` between two strings joins them. (`favNum*2` happened to work because `*` converts strings silently, which hid the bug.)
+
+</details>
+
+<details><summary>Q3. Number vs parseInt</summary>
+
+| Expression | Result |
+| --- | --- |
+| `Number("7abc")` | `NaN` |
+| `parseInt("7abc")` | `7` |
+| `Number("  ")` | `0` |
+
+`parseInt` reads digits from the start and silently ignores the rest, so `"7abc"` would sneak through as a valid 7. `Number` rejects anything that isn't entirely a number, so it is safer for checking input. Watch out for blank input, though: `Number("  ")` is `0`, which a range check (1 to 6) catches.
+
+</details>
+
+<details><summary>Q4. Catching NaN</summary>
+
+```javascript
+if (Number.isNaN(favNum)) {
+  console.log("That's not a number");
+} else {
+  console.log(`Hello ${name}, your number doubled is ${favNum * 2}`);
+}
+```
+
+`favNum === NaN` does **not** work: `NaN` is the only value in JavaScript that is not equal to itself. Always use `Number.isNaN(...)`.
 
 </details>
