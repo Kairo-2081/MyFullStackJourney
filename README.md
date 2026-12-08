@@ -16,22 +16,32 @@ CrickNiro holds the finished code. This repo holds everything that comes before 
 | 4. Real-time | 14–16 | WebSockets, live 1v1 multiplayer |
 | 5. Production | 17–21 | End-to-end tests, CI/CD, security, Docker, monitoring, launch |
 
-## Progress
+## How to learn from this repo
+
+If you are starting out too, each file is a small lesson:
+
+1. **Read the header.** It names the day and the one concept the file teaches.
+2. **Predict, then run.** Guess what the code prints, then run it and compare.
+3. **Answer the questions** at the bottom of the file. Most have a code snippet to try. Write your answer down before checking.
+4. **Check** in that day's `ANSWERS.md`. Each answer is folded, so you only see the one you open.
+5. **Read "Mistakes I made"** where a file has one. They are real bugs I wrote, and the most common ones for beginners.
+
+## Lessons
 
 | Day | Topic | Files |
 | --- | --- | --- |
-| 1 | Variables, types, functions, loops | `scratch.js` |
-| 2 | Spread and immutability, arrow functions, ES modules | `scratch.js`, `math.js`, `main.js` |
-| 3 | Event loop, promises, async/await, reading terminal input | `order.js`, `countdown.js` |
+| 1 | Random numbers, true/false functions | [`random-pick.js`](day-01/random-pick.js) · [answers](day-01/ANSWERS.md) |
+| 2 | Arrow functions, immutability and spread, ES modules | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) · [answers](day-02/ANSWERS.md) |
+| 3 | Event loop, setTimeout, promises and await, terminal input | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`ask-name.js`](day-03/ask-name.js) · [answers](day-03/ANSWERS.md) |
 
-## Running an exercise
+## Running a lesson
 
 Requires [Node.js](https://nodejs.org) 20 or later.
 
 ```powershell
 git clone https://github.com/Kairo-2081/MyFullStackJourney.git
 cd MyFullStackJourney
-node order.js
+node day-03/event-order.js
 ```
 
-Each file runs on its own with `node <file>.js`.
+Run any lesson the same way: `node day-XX/<file>.js` from the repo's top folder.
