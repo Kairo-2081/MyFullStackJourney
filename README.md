@@ -45,6 +45,7 @@ day-03/
 | 1 | JavaScript basics: variables, types, comparison, functions, random numbers | [concepts](day-01/CONCEPTS.md) · [run](day-01/concepts.js) | [`random-pick.js`](day-01/random-pick.js) | [questions](day-01/QUESTIONS.md) · [answers](day-01/ANSWERS.md) |
 | 2 | Arrow functions, immutability and spread, ES modules | [concepts](day-02/CONCEPTS.md) · [run](day-02/concepts.js) | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) | [questions](day-02/QUESTIONS.md) · [answers](day-02/ANSWERS.md) |
 | 3 | Event loop, setTimeout, promises and await, terminal input | [concepts](day-03/CONCEPTS.md) · [run](day-03/concepts.js) | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`countdown.js`](day-03/countdown.js), [`ask-name.js`](day-03/ask-name.js), [`name.js`](day-03/name.js) | [questions](day-03/QUESTIONS.md) · [answers](day-03/ANSWERS.md) |
+| 4 | Unit tests with Vitest, Promise.race, time limits with AbortSignal, npm, ESLint, Prettier, merge conflicts | [concepts](day-04/CONCEPTS.md) · [run](day-04/concepts.js) | [`math.js`](day-04/math.js) + [`math.test.js`](day-04/math.test.js), [`race.js`](day-04/race.js), [`timeout.js`](day-04/timeout.js) | [questions](day-04/QUESTIONS.md) · [answers](day-04/ANSWERS.md) |
 
 ## Running a lesson
 
@@ -57,3 +58,10 @@ node day-03/event-order.js
 ```
 
 Run any lesson the same way: `node day-XX/<file>.js` from the repo's top folder.
+
+From Day 4 on, some lessons are tests. Install the tools once, then run every test in the repo:
+
+```powershell
+npm install
+npm test
+```
