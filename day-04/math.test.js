@@ -1,3 +1,11 @@
+// ─────────────────────────────────────────────
+// Day 4 · Unit tests with Vitest
+// Concept: a test calls a function with a known input
+// and checks the result with expect(...). Vitest finds
+// every file ending in .test.js and runs it.
+// Run: npm test
+// ─────────────────────────────────────────────
+
 import { describe, test, expect } from "vitest";
 import { isEven, add } from "./math.js";
 
@@ -17,3 +25,5 @@ describe("mathCheck", () => {
     expect(checkEven).toBe(false);
   });
 });
+
+// ── Questions for this lesson: day-04/QUESTIONS.md ──
