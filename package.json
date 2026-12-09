@@ -4,5 +4,9 @@
   "private": true,
   "description": "Exercises and notes from learning full-stack development by building CrickNiro",
   "type": "module",
-  "author": "Kairo"
+  "author": "Kairo",
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "scripts": { "test": "vitest run" }
 }
