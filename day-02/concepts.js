@@ -12,8 +12,11 @@ let passed = 0;
 let failed = 0;
 function check(label, actual, expected) {
   const ok = actual === expected;
-  if (ok) passed++; else failed++;
-  console.log(`${ok ? "✓" : "✗"} ${label}  →  got ${JSON.stringify(actual)}${ok ? "" : `, expected ${JSON.stringify(expected)}`}`);
+  if (ok) passed++;
+  else failed++;
+  console.log(
+    `${ok ? "✓" : "✗"} ${label}  →  got ${JSON.stringify(actual)}${ok ? "" : `, expected ${JSON.stringify(expected)}`}`,
+  );
 }
 function section(title) {
   console.log(`\n── ${title} ──`);
@@ -57,7 +60,11 @@ section("4. Spread is shallow");
 const s = { runs: 0, last: { bat: 4 } };
 const shallow = { ...s };
 shallow.last.bat = 6;
-check("changing a nested field through the copy changed the original", s.last.bat, 6);
+check(
+  "changing a nested field through the copy changed the original",
+  s.last.bat,
+  6,
+);
 const s2 = { runs: 0, last: { bat: 4 } };
 const deep = { ...s2, last: { ...s2.last, bat: 6 } };
 check("spreading the nested level too keeps the original safe", s2.last.bat, 4);
@@ -65,9 +72,11 @@ check("...and the copy has the new value", deep.last.bat, 6);
 
 section("5. Arrow functions");
 const double = (n) => n * 2;
-const greet = name => `Hi ${name}`;
+const greet = (name) => `Hi ${name}`;
 const makeGood = () => ({ runs: 0 });
-const makeBad = () => { runs: 0 };       // braces read as a body
+const makeBad = () => {
+  runs: 0;
+}; // braces read as a body
 check("one-expression arrow", double(4), 8);
 check("one parameter: ( ) optional", greet("Raian"), "Hi Raian");
 check("object wrapped in ( ) is returned", makeGood().runs, 0);

@@ -6,15 +6,13 @@
 // ─────────────────────────────────────────────
 
 //1
-const sleep=(ms)=>new Promise((resolve)=>setTimeout(resolve,ms));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 //2
-async function countDown(from)
-{
-    for(let i=from; i>0;i--)
-    {
-        console.log(`${i}`);
-        await sleep(1000);
-    }
+async function countDown(from) {
+  for (let i = from; i > 0; i--) {
+    console.log(`${i}`);
+    await sleep(1000);
+  }
 }
 
 await countDown(5);

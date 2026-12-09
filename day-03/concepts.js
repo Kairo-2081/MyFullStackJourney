@@ -10,8 +10,11 @@ let passed = 0;
 let failed = 0;
 function check(label, actual, expected) {
   const ok = actual === expected;
-  if (ok) passed++; else failed++;
-  console.log(`${ok ? "✓" : "✗"} ${label}  →  got ${JSON.stringify(actual)}${ok ? "" : `, expected ${JSON.stringify(expected)}`}`);
+  if (ok) passed++;
+  else failed++;
+  console.log(
+    `${ok ? "✓" : "✗"} ${label}  →  got ${JSON.stringify(actual)}${ok ? "" : `, expected ${JSON.stringify(expected)}`}`,
+  );
 }
 function section(title) {
   console.log(`\n── ${title} ──`);
@@ -30,22 +33,32 @@ check("after waiting: A, D, then C, then B", order.join(""), "ADCB");
 
 section("2. Callbacks");
 let landed = "not yet";
-setTimeout(() => { landed = "heads"; }, 50);
+setTimeout(() => {
+  landed = "heads";
+}, 50);
 check("a callback has not run yet right after setTimeout", landed, "not yet");
 await sleep(100);
 check("it ran once the timer fired", landed, "heads");
 let crash = "no error";
 try {
-  setTimeout(undefined, 10);       // what setTimeout(coinLands(), …) passes
+  setTimeout(undefined, 10); // what setTimeout(coinLands(), …) passes
 } catch (err) {
   crash = err.code;
 }
-check("passing a non-function to setTimeout throws", crash, "ERR_INVALID_ARG_TYPE");
+check(
+  "passing a non-function to setTimeout throws",
+  crash,
+  "ERR_INVALID_ARG_TYPE",
+);
 
 section("3. Promises");
 const pending = sleep(10);
 check("sleep() returns a promise", pending instanceof Promise, true);
-check("setTimeout does NOT return a promise", setTimeout(() => {}, 0) instanceof Promise, false);
+check(
+  "setTimeout does NOT return a promise",
+  setTimeout(() => {}, 0) instanceof Promise,
+  false,
+);
 
 section("4. async and await");
 async function getSix() {
@@ -55,14 +68,24 @@ check("an async function returns a promise", getSix() instanceof Promise, true);
 check("await unwraps it", await getSix(), 6);
 const start = Date.now();
 await sleep(300);
-check("await sleep(300) really waited ~300 ms", Date.now() - start >= 290, true);
+check(
+  "await sleep(300) really waited ~300 ms",
+  Date.now() - start >= 290,
+  true,
+);
 
 section("5. Writing your own promise");
 const delayedValue = (ms, value) =>
   new Promise((resolve) => setTimeout(() => resolve(value), ms));
-check("resolve(value) is what await returns", await delayedValue(50, "six!"), "six!");
+check(
+  "resolve(value) is what await returns",
+  await delayedValue(50, "six!"),
+  "six!",
+);
 const noBall = () =>
-  new Promise((resolve, reject) => setTimeout(() => reject(new Error("No ball")), 50));
+  new Promise((resolve, reject) =>
+    setTimeout(() => reject(new Error("No ball")), 50),
+  );
 let caught = "nothing";
 try {
   await noBall();
@@ -72,7 +95,7 @@ try {
 check("reject(error) makes await throw it", caught, "No ball");
 const settledOnce = await new Promise((resolve) => {
   resolve("first");
-  resolve("second");                 // ignored: a promise settles once
+  resolve("second"); // ignored: a promise settles once
 });
 check("a promise settles only once", settledOnce, "first");
 
@@ -103,7 +126,7 @@ check('" 4 " is valid (spaces ignored)', isValidPick(" 4 "), true);
 check('"7" is invalid', isValidPick("7"), false);
 check('"abc" is invalid', isValidPick("abc"), false);
 check('"3.5" is invalid', isValidPick("3.5"), false);
-check('an empty line is invalid', isValidPick(""), false);
+check("an empty line is invalid", isValidPick(""), false);
 check('Number("") is 0, not NaN', Number(""), 0);
 check('"7" + 1 joins text', "7" + 1, "71");
 check('"7" * 2 converts silently', "7" * 2, 14);

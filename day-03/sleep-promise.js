@@ -5,7 +5,7 @@
 // promise that resolves after ms milliseconds.
 // ─────────────────────────────────────────────
 
-const sleep= (ms)=> new Promise((resolve)=>setTimeout(resolve,ms)); // sleep arrow function, we give promise to it and then give promise a function resolve and then setTimeout to arrow.
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)); // sleep arrow function, we give promise to it and then give promise a function resolve and then setTimeout to arrow.
 /*function sleep(ms)
 {
     return new Promise(function(resolve){ //sleep returns a new promise and async takes that.

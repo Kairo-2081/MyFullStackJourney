@@ -10,8 +10,11 @@ let passed = 0;
 let failed = 0;
 function check(label, actual, expected) {
   const ok = actual === expected;
-  if (ok) passed++; else failed++;
-  console.log(`${ok ? "✓" : "✗"} ${label}  →  got ${JSON.stringify(actual)}${ok ? "" : `, expected ${JSON.stringify(expected)}`}`);
+  if (ok) passed++;
+  else failed++;
+  console.log(
+    `${ok ? "✓" : "✗"} ${label}  →  got ${JSON.stringify(actual)}${ok ? "" : `, expected ${JSON.stringify(expected)}`}`,
+  );
 }
 function section(title) {
   console.log(`\n── ${title} ──`);
@@ -27,7 +30,7 @@ check("const keeps its value", BALLS_PER_INNINGS, 12);
 section("2. Types");
 let value = 42;
 check("typeof a number", typeof value, "number");
-value = "forty-two";                 // same variable, new type
+value = "forty-two"; // same variable, new type
 check("the same let can hold a string", typeof value, "string");
 check("7 / 2 is not whole-number division", 7 / 2, 3.5);
 check("Math.floor(7 / 2)", Math.floor(7 / 2), 3);
@@ -44,14 +47,22 @@ check('5 == "5" (why == is banned)', 5 == "5", true);
 
 section("4. Truthy and falsy");
 const falsy = [false, 0, "", null, undefined, NaN];
-check("all six falsy values count as false", falsy.every((v) => !v), true);
+check(
+  "all six falsy values count as false",
+  falsy.every((v) => !v),
+  true,
+);
 check('"0" counts as true', Boolean("0"), true);
 check("[] counts as true", Boolean([]), true);
 
 section("5. Template strings");
 const total = 10;
 check("${} inside backticks", `Total: ${total} runs`, "Total: 10 runs");
-check("${} in plain quotes prints literally", "Total: ${total}", "Total: ${total}");
+check(
+  "${} in plain quotes prints literally",
+  "Total: ${total}",
+  "Total: ${total}",
+);
 check("a ternary inside ${}", `${total === 1 ? "run" : "runs"}`, "runs");
 
 section("6. Functions");
@@ -64,7 +75,7 @@ check('isOut(3, "3")', isOut(3, "3"), false);
 check("no return gives undefined", noReturn(), undefined);
 function firstSix(list) {
   for (const n of list) {
-    if (n === 6) return n;           // leaves the whole function
+    if (n === 6) return n; // leaves the whole function
   }
   return "none";
 }

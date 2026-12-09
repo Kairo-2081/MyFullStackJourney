@@ -10,10 +10,10 @@ import { stdin as input, stdout as output } from "node:process";
 
 const rl = readline.createInterface({ input, output });
 
-const name=await rl.question("What's your name? ");
-const favNum=Number(await rl.question("What's your favourite number? "));
+const name = await rl.question("What's your name? ");
+const favNum = Number(await rl.question("What's your favourite number? "));
 
-console.log(`Hello ${name}, your number doubled is ${favNum*2}`);
+console.log(`Hello ${name}, your number doubled is ${favNum * 2}`);
 rl.close();
 
 // ── Questions for this lesson: day-03/QUESTIONS.md ──

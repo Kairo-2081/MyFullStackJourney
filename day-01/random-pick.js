@@ -6,14 +6,12 @@
 // already true or false.
 // ─────────────────────────────────────────────
 
-function randomPick()
-{
-    return Math.floor(Math.random()*6)+1;
+function randomPick() {
+  return Math.floor(Math.random() * 6) + 1;
 }
 
-function isOut(bat, bowl)
-{
-    return (bat===bowl);
+function isOut(bat, bowl) {
+  return bat === bowl;
 }
 
 // ── Try it ──

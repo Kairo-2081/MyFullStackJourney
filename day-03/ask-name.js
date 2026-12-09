@@ -13,6 +13,6 @@ const rl = readline.createInterface({ input, output });
 const name = await rl.question("Your name: ");
 console.log(`Hello ${name}`);
 
-rl.close();   // without this, the program never exits
+rl.close(); // without this, the program never exits
 
 // ── Questions for this lesson: day-03/QUESTIONS.md ──
