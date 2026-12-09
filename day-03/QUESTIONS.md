@@ -7,7 +7,9 @@ Work through these after reading and running each lesson. Write your answer down
 | [event-order.js](#event-orderjs) | The event loop | 4 |
 | [set-timeout.js](#set-timeoutjs) | `setTimeout` and callbacks | 4 |
 | [sleep-promise.js](#sleep-promisejs) | Promises and `await` | 5 |
+| [countdown.js](#countdownjs) | Awaiting a whole async function | 5 |
 | [ask-name.js](#ask-namejs) | Reading input from the terminal | 5 |
+| [name.js](#namejs) | Turning typed text into a number | 4 |
 
 ---
 
@@ -126,6 +128,39 @@ In my `riskyPick` I called `randomPick()` twice: once to check for 5 and once to
 
 ---
 
+## countdown.js
+
+> **Concept:** an `async` function runs only until its first `await`, then hands back a promise. The caller must `await` that promise to wait for **all** of it.
+>
+> **Run:** `node day-03/countdown.js`
+
+### Q1. Remove the `await`
+
+Delete the `await` in front of `countDown(5)` and run again. What order does it print in, and why? (My notes at the bottom of the lesson give it away.)
+
+### Q2. How long does it take?
+
+With the `await` back, how many seconds pass between starting the program and `Play!`? Count the `sleep` calls.
+
+### Q3. Swap two lines
+
+Move `await sleep(1000);` **above** `console.log(i);` inside the loop. What changes about when the first number and `Play!` appear?
+
+### Q4. Count from zero
+
+What does `await countDown(0);` print, and how long does it take?
+
+### Q5. Two at once
+
+```javascript
+countDown(3);
+countDown(3);
+```
+
+Both calls without `await`. What does the output look like?
+
+---
+
 ## ask-name.js
 
 > **Concept:** `rl.question(...)` returns a promise of whatever the user types. `await` it to get the text. The answer is **always a string**, even when they type a number.
@@ -169,3 +204,35 @@ Careful: `Number("")` is `0`, not `NaN`.
 ### Q5. One `rl`
 
 Why create `rl` **once** at the start, rather than once per question?
+
+---
+
+## name.js
+
+> **Concept:** `rl.question` always gives a string. Convert it with `Number(...)` straight away; anything that isn't a number becomes `NaN`, and `NaN` poisons every sum after it.
+>
+> **Run:** `node day-03/name.js`
+
+### Q1. Type `abc`
+
+Type `abc` as the favourite number. What prints, and why doesn't the program crash?
+
+### Q2. Forget to convert
+
+Remove the `Number(...)` and change `favNum*2` to `favNum+favNum`. Type `7`. What prints?
+
+### Q3. `Number` vs `parseInt`
+
+What do these give?
+
+```javascript
+Number("7abc")
+parseInt("7abc")
+Number("  ")
+```
+
+Which one would you trust for checking a cricket pick, and why?
+
+### Q4. Catch bad input
+
+Change the program so that if the favourite number is not a number, it prints `That's not a number` instead of `NaN`. Which function tells you a value is `NaN`?
