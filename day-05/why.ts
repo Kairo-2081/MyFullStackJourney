@@ -1,3 +1,12 @@
+// ─────────────────────────────────────────────
+// Day 5 · Node runs, tsc checks
+// Concept: Node removes the types and runs what is left.
+// It never checks them. tsc checks the types and runs
+// nothing. You need both.
+// Run:   node day-05/why.ts
+// Check: npx tsc --ignoreConfig --noEmit day-05/why.ts
+// ─────────────────────────────────────────────
+
 /*
 Problem Version:
 const runs: number = "seven";

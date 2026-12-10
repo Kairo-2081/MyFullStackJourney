@@ -1,10 +1,19 @@
+// ─────────────────────────────────────────────
+// Day 5 · A safe catch
+// Concept: anything can be thrown, so a caught error is
+// `unknown`. Check `err instanceof Error` before reading
+// `err.message`.
+// Run:   node day-05/errors.ts
+// Check: npx tsc --ignoreConfig --noEmit day-05/errors.ts
+// ─────────────────────────────────────────────
+
 function parsePick(text: string): number {
-  const n: number = Number(text); // 1. turn the text into a number
+  const n: number = Number(text); // turn the text into a number
   if (Number.isInteger(n) && n >= 1 && n <= 6) {
-    // 2. the SAME check as askPick
-    return n; //    good pick, so give it back
+    // the same check as askPick in CrickNiro's input.js
+    return n; // a good pick: give it back
   }
-  throw new Error("Not a pick"); // 3. the message from the practice
+  throw new Error("Not a pick"); // anything else: stop here and throw
 }
 
 try {

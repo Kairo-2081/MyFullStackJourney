@@ -1,3 +1,13 @@
+// ─────────────────────────────────────────────
+// Day 5 · import type and the .ts extension
+// Concept: Node opens exactly the file you name, so
+// imports end in .ts. A type is imported with
+// `import type`, so Node can delete the whole line.
+// Run:   node day-05/modules/main.ts
+// Check: npx tsc --ignoreConfig --noEmit --allowImportingTsExtensions
+//        --module nodenext --verbatimModuleSyntax day-05/modules/main.ts
+// ─────────────────────────────────────────────
+
 import type { Innings } from "./rules.ts";
 import { newInnings } from "./rules.ts";
 

@@ -1,9 +1,21 @@
+// ─────────────────────────────────────────────
+// Day 5 · Typing async functions
+// Concept: an async function hands back a promise straight
+// away, so its return type is Promise<T>, where T is what
+// the promise holds. Promise<void> holds nothing.
+// Run:   node day-05/async.ts   (takes 3 seconds)
+// Check: npx tsc --ignoreConfig --noEmit day-05/async.ts
+// ─────────────────────────────────────────────
+
 const sleepOne = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 async function countdown(from: number): Promise<void> {
   for (let i = from; i > 0; i--) {
-    console.log(`${i}`); //If we dont give await, there will never be 1000 ms delay among printing.
-    await sleepOne(1000); //Here also, if we remove await, even typescript doesn't give errors, but if we use the function in such a way that types mismatch then it will throw an error and prevent it.
+    console.log(`${i}`);
+    // Without await, there is no 1000 ms delay between the numbers: all three print at once.
+    // tsc gives no error for that, because the result of sleepOne is never used.
+    // It only complains when a missing await makes a type not match (see the note at the bottom).
+    await sleepOne(1000);
   }
 }
 
