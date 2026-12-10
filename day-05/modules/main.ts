@@ -1,7 +1,7 @@
-import type {Innings} from "./rules.ts";
+import type { Innings } from "./rules.ts";
 import { newInnings } from "./rules.ts";
 
-const s:Innings = newInnings();
+const s: Innings = newInnings();
 console.log(s);
 
 /* If we remove type from import type {Innings}, 

@@ -1,2 +1,2 @@
-export type Innings={runs:number};
-export const newInnings=():Innings=>({runs:0});
+export type Innings = { runs: number };
+export const newInnings = (): Innings => ({ runs: 0 });

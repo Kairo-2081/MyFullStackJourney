@@ -31,4 +31,3 @@ The fixed version:
 const runs: number = 7;
 console.log(runs + 1);
 */
- 
