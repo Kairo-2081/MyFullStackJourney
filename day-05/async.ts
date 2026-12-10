@@ -35,7 +35,7 @@ const bowl = 3;
 console.log(bat, bat === bowl, bat + 1);
 
 If we don't write await, it returns a promise, not the return value.
-In plane javascript, Promise { 3 } false [object Promise]1
+In plain javascript, Promise { 3 } false [object Promise]1
 There's no crash and no error message, just wrong values:
 bat is the box, not 3.
 bat === bowl is false, even though both are "3". In CrickNiro the batter would never get out.
