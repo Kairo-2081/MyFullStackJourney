@@ -1,3 +1,12 @@
+// ─────────────────────────────────────────────
+// Day 5 · Object types
+// Concept: a type describes the shape of an object. tsc
+// rejects a missing field, an extra field or a field of
+// the wrong type. A `?` marks a field that may be missing.
+// Run:   node day-05/shapes.ts
+// Check: npx tsc --ignoreConfig --noEmit day-05/shapes.ts
+// ─────────────────────────────────────────────
+
 type Ball = { bat: number; bowl: number; out: boolean };
 type Innings = {
   runs: number;
@@ -6,6 +15,9 @@ type Innings = {
   lastBall?: Ball; // the question mark specifies the optionality of its presence.
 };
 const newInnings = (): Innings => ({ runs: 0, wickets: 0, balls: 0 });
+
+// ── Try it ──
+console.log(newInnings()); // { runs: 0, wickets: 0, balls: 0 }: no lastBall, and that's allowed
 /*
 const newInningsOne=():Innings=>({runs:0,wickets:0});
 error TS2741: Property 'balls' is missing in type '{ runs: number; wickets: number; }' but required in type 'Innings'.

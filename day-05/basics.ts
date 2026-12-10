@@ -1,3 +1,12 @@
+// ─────────────────────────────────────────────
+// Day 5 · Basic types
+// Concept: write a type on every parameter. tsc works out
+// return types by itself, but writing them makes it check
+// you return what you promised. Types are lowercase.
+// Run:   node day-05/basics.ts
+// Check: npx tsc --ignoreConfig --noEmit day-05/basics.ts
+// ─────────────────────────────────────────────
+
 function randomPickOne(): number {
   return Math.floor(Math.random() * 6) + 1;
 }
