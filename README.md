@@ -8,11 +8,12 @@ Exercises, theory and self-checking code from learning full-stack web
 development from zero in 20 days, by building one real project:
 [CrickNiro](https://github.com/Kairo-2081/CrickNiro), a hand-cricket game.
 
-![Day](https://img.shields.io/badge/day-4%20of%2020-blue)
-![Node.js](https://img.shields.io/badge/Node.js-20%2B-5fa04e?logo=nodedotjs&logoColor=white)
+![Day](https://img.shields.io/badge/day-5%20of%2020-blue)
+![Node.js](https://img.shields.io/badge/Node.js-22.18%2B-5fa04e?logo=nodedotjs&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-f7df1e?logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-Vitest-6e9f18?logo=vitest&logoColor=white)
-![Self-checks](https://img.shields.io/badge/self--checks-118%20passing-brightgreen)
+![Self-checks](https://img.shields.io/badge/self--checks-171%20passing-brightgreen)
 
 [CrickNiro, the game](https://github.com/Kairo-2081/CrickNiro) ·
 [Lessons](#lessons) ·
@@ -41,11 +42,11 @@ works as a small course on its own.
 | | |
 | --- | --- |
 | **One project, from zero** | Every concept is learned here first, then used in [CrickNiro](https://github.com/Kairo-2081/CrickNiro) the same day. |
-| **Where it stands** | Day 4 of 20: JavaScript, async code, testing and tooling are done. |
-| **14 lessons** | Each one is a short runnable file that teaches a single concept, with its name in the header. |
-| **33 concepts** | Explained in each day's `CONCEPTS.md`, with tables and examples instead of long prose. |
-| **118 self-checks** | Every day has a `concepts.js` that proves its theory true when you run it. All pass. |
-| **62 questions** | Most with a snippet to try, each answered in a folded section you open only when ready. |
+| **Where it stands** | Day 5 of 20: JavaScript, async code, testing, tooling and the TypeScript lessons are done. CrickNiro is halfway through its TypeScript conversion. |
+| **22 lessons** | Each one is a short runnable file that teaches a single concept, with its name in the header. |
+| **42 concepts** | Explained in each day's `CONCEPTS.md`, with tables and examples instead of long prose. |
+| **171 self-checks** | Every day has a `concepts.js` (Day 5: `concepts.ts`) that proves its theory true when you run it. All pass. |
+| **91 questions** | Most with a snippet to try, each answered in a folded section you open only when ready. |
 | **Real mistakes** | Bugs actually written while learning, kept as "Mistakes I made" so you can skip them. |
 
 ## The plan
@@ -55,7 +56,7 @@ in December 2026.
 
 | Phase | Days | Topics | Status |
 | --- | --- | --- | --- |
-| 1. Foundations | 1–5 | JavaScript, async/await, testing, TypeScript | Days 1–4 done |
+| 1. Foundations | 1–5 | JavaScript, async/await, testing, TypeScript | Days 1–4 done, Day 5 in progress |
 | 2. The browser and React | 6–10 | How the web works, HTML/CSS, React, Tailwind | Next |
 | 3. Backend | 11–13 | Express, PostgreSQL, authentication | |
 | 4. Real-time | 14–16 | WebSockets, live 1v1 multiplayer | |
@@ -85,6 +86,7 @@ flowchart LR
 | 2 | Arrow functions, immutability and spread, ES modules | [concepts](day-02/CONCEPTS.md) · [run](day-02/concepts.js) | [`arrow-functions.js`](day-02/arrow-functions.js), [`immutability.js`](day-02/immutability.js), [`modules/`](day-02/modules) | [questions](day-02/QUESTIONS.md) · [answers](day-02/ANSWERS.md) | 22 |
 | 3 | Event loop, setTimeout, promises and await, terminal input | [concepts](day-03/CONCEPTS.md) · [run](day-03/concepts.js) | [`event-order.js`](day-03/event-order.js), [`set-timeout.js`](day-03/set-timeout.js), [`sleep-promise.js`](day-03/sleep-promise.js), [`countdown.js`](day-03/countdown.js), [`ask-name.js`](day-03/ask-name.js), [`name.js`](day-03/name.js) | [questions](day-03/QUESTIONS.md) · [answers](day-03/ANSWERS.md) | 24 |
 | 4 | Unit tests with Vitest, Promise.race, time limits with AbortSignal, npm, ESLint, Prettier, merge conflicts | [concepts](day-04/CONCEPTS.md) · [run](day-04/concepts.js) | [`math.js`](day-04/math.js) + [`math.test.js`](day-04/math.test.js), [`race.js`](day-04/race.js), [`timeout.js`](day-04/timeout.js) | [questions](day-04/QUESTIONS.md) · [answers](day-04/ANSWERS.md) | 43 |
+| 5 | TypeScript: node vs tsc, `import type`, basic and object types, optional fields, async types, reading errors, unions, `unknown` errors | [concepts](day-05/CONCEPTS.md) · [run](day-05/concepts.ts) | [`why.ts`](day-05/why.ts), [`modules/`](day-05/modules), [`basics.ts`](day-05/basics.ts), [`shapes.ts`](day-05/shapes.ts), [`async.ts`](day-05/async.ts), [`error.ts`](day-05/error.ts), [`unions.ts`](day-05/unions.ts), [`errors.ts`](day-05/errors.ts) | [questions](day-05/QUESTIONS.md) · [answers](day-05/ANSWERS.md) | 53 |
 
 ### What each day added to the game
 
@@ -94,6 +96,7 @@ flowchart LR
 | 2 | Immutability, modules | `rules.js`: pure functions that build each new game state |
 | 3 | Promises, `await`, terminal input | A full match against the computer, with a toss |
 | 4 | Vitest, `Promise.race`, `AbortSignal` | 50 unit tests for the rules, and a 15-second auto-pick timer |
+| 5 | Types, `import type`, unions, `unknown` errors | `rules.ts` and its tests in TypeScript, with `npm run typecheck` (input and game next) |
 
 ## Inside a day folder
 
@@ -130,7 +133,7 @@ day-04/
 
 ### Requirements
 
-- [Node.js](https://nodejs.org) 20 or later
+- [Node.js](https://nodejs.org) 22.18 or later (Day 5 runs `.ts` files directly)
 - Git
 
 ### Install
@@ -141,8 +144,8 @@ cd MyFullStackJourney
 npm install
 ```
 
-`npm install` is only needed for the Day 4 tests and the formatter. Every other
-lesson runs with Node alone.
+`npm install` is only needed for the Day 4 tests, the Day 5 self-check (it uses
+the TypeScript checker) and the formatter. Every other lesson runs with Node alone.
 
 ### Run a lesson
 
@@ -152,7 +155,7 @@ From the repo's top folder:
 node day-03/event-order.js
 ```
 
-Any lesson runs the same way: `node day-XX/<file>.js`.
+Any lesson runs the same way: `node day-XX/<file>.js`, or `.ts` for Day 5.
 
 ### Run a day's self-checks
 
@@ -167,7 +170,8 @@ The last line reads `43 passed, 0 failed`.
 | Command | What it does |
 | --- | --- |
 | `node day-XX/<file>.js` | Run one lesson |
-| `node day-XX/concepts.js` | Prove a day's theory with self-checks |
+| `node day-XX/concepts.js` | Prove a day's theory with self-checks (`concepts.ts` for Day 5) |
+| `npx tsc --ignoreConfig --noEmit day-05/<file>.ts` | Type-check one Day 5 file |
 | `npm test` | Run every Vitest test in the repo |
 | `npm run format` | Format the code with Prettier (markdown is left alone) |
 
@@ -180,12 +184,14 @@ MyFullStackJourney/
     modules/           A two-file ES module example
   day-03/              Async code and terminal input
   day-04/              Tests, timers and tooling
+  day-05/              TypeScript
+    modules/           Importing a type from another file
   package.json         Scripts and dev tools (Vitest, Prettier, ESLint)
   .prettierignore      Keeps hand-formatted markdown untouched
 ```
 
 ## Project status and next steps
 
-- **Day 5:** TypeScript, then converting CrickNiro's rules and tests to it.
+- **Day 5:** finish converting CrickNiro to TypeScript (`input.ts` and `game.ts`), then merge Phase 1.
 - **Days 6 to 10:** each day gets a folder here before its work reaches the game: browser basics, HTML and CSS, then React.
 - **Linting:** `npm run lint` needs an `eslint.config.js` in this repo. The Day 1 and Day 4 self-checks use `==` on purpose to show why it's banned, so the config will need to allow that.
