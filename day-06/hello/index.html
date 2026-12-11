@@ -6,6 +6,18 @@
   </head>
   <body>
     <h1>Nina</h1>
+    <p id="score">10/1 off 3 balls</p>
+    <ol>
+      <li>bat 4, bowl 2: 4 runs</li>
+      <li>bat 6, bowl 2: 6 runs</li>
+      <li>bat 6, bowl 6: OUT!</li>
+      /* In case of any broken tags,the browser shows no error. It fixes broken
+      HTML quietly. Without a closing li tag, the next li starts a new item, and
+      Elements shows the list as if the tag were there. That's why you shouldn't
+      trust the browser to catch HTML mistakes. Running Prettier before you
+      commit will flag tags that don't match. */
+    </ol>
+    <button class="pick">4</button>
     <!-- Practice 2: whatever the body says appears on the page -->
     <script type="module" src="./main.ts"></script>
   </body>
