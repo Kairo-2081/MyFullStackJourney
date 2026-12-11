@@ -7,7 +7,7 @@
 | Requests | 2 |
 | First request | `example.com` |
 | Status | 304 Not Modified |
-| Type | ? |
+| Type | document (an HTML page) |
 
 304 means the browser already had a saved copy from an earlier visit, so it used that. A first visit shows 200 OK. The second request is probably the tab icon (`favicon.ico`).
 
@@ -23,5 +23,5 @@
 
 ## Reloading again
 
-? Did the status column change on the second reload, and to what?
+A normal reload (Ctrl+R) shows 304 again: the browser asks "has it changed?" and the server says no, so the saved copy is used. A hard reload (Ctrl+Shift+R) skips the saved copy and shows 200 OK.
 
